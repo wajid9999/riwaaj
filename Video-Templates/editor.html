@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invitation Editor</title>
+<style>
+:root{color-scheme:light;font-family:Inter,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#f4f1eb;color:#24211e}.top{position:sticky;top:0;z-index:2;background:#191817;color:#fff;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}.top strong{font-size:16px}.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:8px;padding:10px 14px;font-weight:650;cursor:pointer;background:#c9a96a;color:#191817}.secondary{background:#fff;color:#24211e}.layout{display:grid;grid-template-columns:minmax(280px,390px) 1fr;min-height:calc(100vh - 54px)}aside{padding:18px;overflow:auto;max-height:calc(100vh - 54px)}h2{font-size:15px;margin:16px 0 8px;color:#8b6c36;text-transform:capitalize}label{display:block;font-size:12px;font-weight:650;margin:10px 0 4px;color:#555}input,textarea{width:100%;padding:9px 10px;border:1px solid #d7d0c4;border-radius:7px;background:#fff;font:inherit;font-size:14px}input[type=checkbox]{width:auto}textarea{min-height:72px}small{display:block;color:#706b63;line-height:1.45;margin-top:6px}#status{font-size:12px;color:#d6c18d;margin-left:auto}main{background:#dedbd5;padding:12px;min-width:0}iframe{width:100%;height:calc(100vh - 78px);border:0;border-radius:8px;background:#fff}#fields{padding-bottom:35px}.field{padding:9px 0;border-bottom:1px solid #e5dfd4}.field label{margin-top:0}@media(max-width:800px){.layout{grid-template-columns:1fr}aside{max-height:none;order:2}main{order:1;padding:6px}iframe{height:68vh}.top{align-items:flex-start}.top strong{max-width:130px}.actions button{padding:8px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top"><strong>VIP Invitation Editor</strong><span id="status">Loading invitation…</span><div class="actions"><button class="secondary" id="openPreview">Open preview</button><button id="copyLink">Copy preview link</button></div></header>
+<div class="layout">
+<aside><h1 style="font-size:20px;margin:4px 0">Edit invitation</h1><small>Changes appear in the original invitation preview. Use “Copy preview link” to share the edited version.</small><div id="fields"></div></aside>
+<main><iframe id="preview" title="Live invitation preview"></iframe></main>
+</div>
+<script>
+(() => {
+ const frame=document.getElementById('preview'), fields=document.getElementById('fields'), status=document.getElementById('status');
+ const enc=o=>{const bytes=new TextEncoder().encode(JSON.stringify(o));let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+ const dec=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/'));const bytes=Uint8Array.from(b,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))};
+ const query=new URLSearchParams(location.hash.slice(1)); const initial=query.get('data');
+ frame.src='/index.html'+(initial?'#data='+encodeURIComponent(initial):'');
+ function label(s){return s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase())}
+ function get(obj,path){return path.reduce((v,k)=>v?.[k],obj)}
+ function set(obj,path,value){let p=obj;for(let i=0;i<path.length-1;i++)p=p[path[i]];p[path[path.length-1]]=value}
+ function render(config){
+   fields.replaceChildren();
+   Object.entries(config).forEach(([section,value])=>{
+     const h=document.createElement('h2');h.textContent=label(section);fields.append(h);
+     const walk=(obj,path)=>{
+       if(obj&&typeof obj==='object'){
+         if(Array.isArray(obj)){obj.forEach((v,i)=>walk(v,[...path,String(i)]));return}
+         Object.entries(obj).forEach(([k,v])=>walk(v,[...path,k]));return;
+       }
+       if(typeof obj!=='string'&&typeof obj!=='number'&&typeof obj!=='boolean'&&obj!==null)return;
+       const wrap=document.createElement('div');wrap.className='field';
+       const lab=document.createElement('label');lab.textContent=label(path.slice(1).join(' · ')||section);wrap.append(lab);
+       const el=document.createElement(typeof obj==='boolean'?'input':(String(obj).length>90?'textarea':'input'));
+       if(typeof obj==='boolean'){el.type='checkbox';el.checked=obj}
+       else {el.value=obj??'';if(typeof obj==='number')el.type='number'}
+       const update=()=>{const val=typeof obj==='boolean'?el.checked:(typeof obj==='number'?Number(el.value):el.value);set(config,path,val);const win=frame.contentWindow;if(win?.INV?.CFG){set(win.INV.CFG,path,val);try{win.INV.bind?.();win.INV.renderCalendar?.()}catch(e){status.textContent='Preview refresh issue'}}status.textContent='Unsaved changes'};
+       el.addEventListener('input',update);el.addEventListener('change',update);wrap.append(el);fields.append(wrap);
+     };
+     walk(value,[section]);
+   });
+ }
+ frame.addEventListener('load',()=>{
+   try{
+     const win=frame.contentWindow, cfg=win.INV?.CFG;
+     if(!cfg){status.textContent='Invitation data did not load';return}
+     const current=new URLSearchParams(location.hash.slice(1)).get('data');
+     const data=current?dec(current):cfg;
+     if(current){Object.keys(cfg).forEach(k=>delete cfg[k]);Object.assign(cfg,data);try{win.INV.bind?.()}catch(e){}}
+     render(cfg);status.textContent='Ready to edit';
+   }catch(e){status.textContent='Could not load invitation editor'}
+ });
+ function previewUrl(){const win=frame.contentWindow,cfg=win?.INV?.CFG;if(!cfg)throw new Error('Invitation is still loading');return location.origin+'/preview#data='+enc(cfg)}
+ document.getElementById('openPreview').addEventListener('click',()=>{try{window.open(previewUrl(),'_blank','noopener')}catch(e){status.textContent=e.message}});
+ document.getElementById('copyLink').addEventListener('click',async()=>{try{const url=previewUrl();await navigator.clipboard.writeText(url);status.textContent='Preview link copied';localStorage.setItem('inviteora-vip-config',enc(frame.contentWindow.INV.CFG))}catch(e){status.textContent='Could not copy link'}});
+})();
+</script>
+</body></html>
