@@ -1,62 +1,37 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Invitation Editor</title>
-<style>
-:root{color-scheme:light;font-family:Inter,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#f4f1eb;color:#24211e}.top{position:sticky;top:0;z-index:2;background:#191817;color:#fff;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}.top strong{font-size:16px}.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:8px;padding:10px 14px;font-weight:650;cursor:pointer;background:#c9a96a;color:#191817}.secondary{background:#fff;color:#24211e}.layout{display:grid;grid-template-columns:minmax(280px,390px) 1fr;min-height:calc(100vh - 54px)}aside{padding:18px;overflow:auto;max-height:calc(100vh - 54px)}h2{font-size:15px;margin:16px 0 8px;color:#8b6c36;text-transform:capitalize}label{display:block;font-size:12px;font-weight:650;margin:10px 0 4px;color:#555}input,textarea{width:100%;padding:9px 10px;border:1px solid #d7d0c4;border-radius:7px;background:#fff;font:inherit;font-size:14px}input[type=checkbox]{width:auto}textarea{min-height:72px}small{display:block;color:#706b63;line-height:1.45;margin-top:6px}#status{font-size:12px;color:#d6c18d;margin-left:auto}main{background:#dedbd5;padding:12px;min-width:0}iframe{width:100%;height:calc(100vh - 78px);border:0;border-radius:8px;background:#fff}#fields{padding-bottom:35px}.field{padding:9px 0;border-bottom:1px solid #e5dfd4}.field label{margin-top:0}@media(max-width:800px){.layout{grid-template-columns:1fr}aside{max-height:none;order:2}main{order:1;padding:6px}iframe{height:68vh}.top{align-items:flex-start}.top strong{max-width:130px}.actions button{padding:8px 10px;font-size:12px}}
-</style>
-</head>
-<body>
-<header class="top"><strong>VIP Invitation Editor</strong><span id="status">Loading invitation…</span><div class="actions"><button class="secondary" id="openPreview">Open preview</button><button id="copyLink">Copy preview link</button></div></header>
-<div class="layout">
-<aside><h1 style="font-size:20px;margin:4px 0">Edit invitation</h1><small>Changes appear in the original invitation preview. Use “Copy preview link” to share the edited version.</small><div id="fields"></div></aside>
-<main><iframe id="preview" title="Live invitation preview"></iframe></main>
-</div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inviteora — Invitation Editor</title><style>
+:root{font-family:system-ui,sans-serif;color:#26231f;background:#f4f1eb}*{box-sizing:border-box}body{margin:0}.top{position:sticky;top:0;z-index:5;background:#191817;color:white;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:8px;padding:10px 13px;font-weight:700;cursor:pointer;background:#c9a96a;color:#191817}.secondary{background:#fff;color:#24211e}.layout{display:grid;grid-template-columns:minmax(290px,420px) 1fr;min-height:calc(100vh - 54px)}aside{padding:18px;overflow:auto;max-height:calc(100vh - 54px)}main{background:#dedbd5;padding:10px;min-width:0}iframe{width:100%;height:calc(100vh - 74px);border:0;border-radius:8px;background:white}h2{font-size:14px;margin:18px 0 8px;color:#8b6c36;text-transform:uppercase;letter-spacing:.04em}label{display:block;font-size:12px;font-weight:700;margin:9px 0 4px;color:#555}input,textarea,select{width:100%;padding:10px;border:1px solid #d7d0c4;border-radius:7px;background:#fff;font:inherit;font-size:14px}textarea{min-height:65px}.field{padding:8px 0;border-bottom:1px solid #e5dfd4}.event{background:#fff;border:1px solid #e2d9ca;border-radius:10px;padding:12px;margin:10px 0}.event-head{display:flex;justify-content:space-between;align-items:center}.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.danger{background:#f6e2df;color:#9c3026}.primary{width:100%;margin-top:10px}.note{font-size:12px;color:#706b63;line-height:1.5}.timer{font-weight:800;color:#a52f26}.payment{padding:14px;background:#fff;border:1px solid #dfd5c5;border-radius:10px;margin-top:10px}.hidden{display:none!important}#status{font-size:12px;color:#e3c98f}@media(max-width:800px){.layout{grid-template-columns:1fr}aside{max-height:none;order:2}main{order:1;padding:5px}iframe{height:60vh}.top{align-items:flex-start}.event-grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><strong>Inviteora VIP Editor</strong><span id="status">Loading…</span><div class="actions"><button class="secondary" id="openPreview">Preview</button><button id="copyLink">Copy preview link</button></div></header>
+<div class="layout"><aside><h1 style="font-size:20px;margin:4px 0">Create your invitation</h1><p class="note">Edit the invitation and add only the events you need. Your invitation stays one card with separate event details.</p>
+<section><h2>Invitation details</h2><div id="fields">Loading invitation fields…</div></section>
+<section><h2>Wedding events</h2><p class="note">Select an event type and add one or more events. You can remove any event you do not need.</p><div id="events"></div><button class="primary" id="addEvent">+ Add another event</button></section>
+<section class="payment"><h2>Five-minute preview</h2><p class="note">The preview session lasts five minutes. Place your order before the timer ends.</p><div class="timer" id="timer">05:00</div></section>
+<section class="payment"><h2>Place order & payment</h2><p class="note">Send payment through JazzCash, then upload the payment receipt screenshot below. Your order will be sent for review.</p><b>JazzCash account: 03432112657</b>
+<label>Your name</label><input id="customerName" autocomplete="name" placeholder="Full name">
+<label>WhatsApp / phone number</label><input id="customerPhone" autocomplete="tel" placeholder="03XXXXXXXXX">
+<label>JazzCash transaction ID (optional)</label><input id="transactionRef" placeholder="Transaction reference">
+<label>Payment screenshot (required)</label><input id="receipt" type="file" accept="image/*">
+<label>Additional note (optional)</label><textarea id="customerNote" placeholder="Any instructions for the invitation"></textarea>
+<button class="primary" id="submitOrder">Submit order for review</button><p class="note" id="orderStatus" aria-live="polite"></p></section>
+</aside><main><iframe id="preview" title="Live invitation preview"></iframe></main></div>
 <script>
-(() => {
- const frame=document.getElementById('preview'), fields=document.getElementById('fields'), status=document.getElementById('status');
- const enc=o=>{const bytes=new TextEncoder().encode(JSON.stringify(o));let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
- const dec=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/'));const bytes=Uint8Array.from(b,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))};
- const query=new URLSearchParams(location.hash.slice(1)); const initial=query.get('data');
- frame.src='/index.html'+(initial?'#data='+encodeURIComponent(initial):'');
- function label(s){return s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase())}
- function get(obj,path){return path.reduce((v,k)=>v?.[k],obj)}
- function set(obj,path,value){let p=obj;for(let i=0;i<path.length-1;i++)p=p[path[i]];p[path[path.length-1]]=value}
- function render(config){
-   fields.replaceChildren();
-   Object.entries(config).forEach(([section,value])=>{
-     const h=document.createElement('h2');h.textContent=label(section);fields.append(h);
-     const walk=(obj,path)=>{
-       if(obj&&typeof obj==='object'){
-         if(Array.isArray(obj)){obj.forEach((v,i)=>walk(v,[...path,String(i)]));return}
-         Object.entries(obj).forEach(([k,v])=>walk(v,[...path,k]));return;
-       }
-       if(typeof obj!=='string'&&typeof obj!=='number'&&typeof obj!=='boolean'&&obj!==null)return;
-       const wrap=document.createElement('div');wrap.className='field';
-       const lab=document.createElement('label');lab.textContent=label(path.slice(1).join(' · ')||section);wrap.append(lab);
-       const el=document.createElement(typeof obj==='boolean'?'input':(String(obj).length>90?'textarea':'input'));
-       if(typeof obj==='boolean'){el.type='checkbox';el.checked=obj}
-       else {el.value=obj??'';if(typeof obj==='number')el.type='number'}
-       const update=()=>{const val=typeof obj==='boolean'?el.checked:(typeof obj==='number'?Number(el.value):el.value);set(config,path,val);const win=frame.contentWindow;if(win?.INV?.CFG){set(win.INV.CFG,path,val);try{win.INV.bind?.();win.INV.renderCalendar?.()}catch(e){status.textContent='Preview refresh issue'}}status.textContent='Unsaved changes'};
-       el.addEventListener('input',update);el.addEventListener('change',update);wrap.append(el);fields.append(wrap);
-     };
-     walk(value,[section]);
-   });
- }
- frame.addEventListener('load',()=>{
-   try{
-     const win=frame.contentWindow, cfg=win.INV?.CFG;
-     if(!cfg){status.textContent='Invitation data did not load';return}
-     const current=new URLSearchParams(location.hash.slice(1)).get('data');
-     const data=current?dec(current):cfg;
-     if(current){Object.keys(cfg).forEach(k=>delete cfg[k]);Object.assign(cfg,data);try{win.INV.bind?.()}catch(e){}}
-     render(cfg);status.textContent='Ready to edit';
-   }catch(e){status.textContent='Could not load invitation editor'}
- });
- function previewUrl(){const win=frame.contentWindow,cfg=win?.INV?.CFG;if(!cfg)throw new Error('Invitation is still loading');return location.origin+'/preview#data='+enc(cfg)}
- document.getElementById('openPreview').addEventListener('click',()=>{try{window.open(previewUrl(),'_blank','noopener')}catch(e){status.textContent=e.message}});
- document.getElementById('copyLink').addEventListener('click',async()=>{try{const url=previewUrl();await navigator.clipboard.writeText(url);status.textContent='Preview link copied';localStorage.setItem('inviteora-vip-config',enc(frame.contentWindow.INV.CFG))}catch(e){status.textContent='Could not copy link'}});
+(()=>{const $=id=>document.getElementById(id),frame=$('preview'),status=$('status'),fields=$('fields'),eventsBox=$('events');let config=null,events=[],started=Date.now(),seconds=300,orderSent=false;
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')};
+const dec=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))};
+const nice=s=>s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase());
+function setPath(o,p,v){let x=o;for(let i=0;i<p.length-1;i++)x=x[p[i]];x[p[p.length-1]]=v}
+function renderFields(){fields.replaceChildren();Object.entries(config||{}).forEach(([section,val])=>{if(section==='events'||section.startsWith('_'))return;const h=document.createElement('h2');h.textContent=nice(section);fields.append(h);const walk=(v,p)=>{if(v&&typeof v==='object'){if(Array.isArray(v)){v.forEach((x,i)=>walk(x,[...p,String(i)]));return}Object.entries(v).forEach(([k,x])=>walk(x,[...p,k]));return}if(!['string','number','boolean'].includes(typeof v))return;const wrap=document.createElement('div');wrap.className='field';const label=document.createElement('label');label.textContent=nice(p.slice(1).join(' · ')||section);const el=document.createElement(typeof v==='boolean'?'input':(String(v).length>80?'textarea':'input'));if(typeof v==='boolean'){el.type='checkbox';el.checked=v}else{el.value=v;if(typeof v==='number')el.type='number'}const change=()=>{setPath(config,p,typeof v==='boolean'?el.checked:(typeof v==='number'?Number(el.value):el.value));refreshPreview()};el.addEventListener('input',change);el.addEventListener('change',change);wrap.append(label,el);fields.append(wrap)};walk(val,[section])})}
+const types=['Mehndi','Mayun','Dholki','Nikkah','Baraat','Walima','Reception','Engagement','Custom event'];
+function renderEvents(){eventsBox.replaceChildren();events.forEach((ev,i)=>{const card=document.createElement('div');card.className='event';const head=document.createElement('div');head.className='event-head';const title=document.createElement('b');title.textContent='Event '+(i+1);const remove=document.createElement('button');remove.className='danger';remove.textContent='Remove';remove.onclick=()=>{events.splice(i,1);renderEvents();refreshPreview()};head.append(title,remove);card.append(head);const add=(label,key,type='text',value=ev[key]||'')=>{const l=document.createElement('label');l.textContent=label;let el;if(key==='type'){el=document.createElement('select');types.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;el.append(o)});el.value=value||'Mehndi'}else{el=document.createElement('input');el.type=type;el.value=value}el.addEventListener('input',()=>{ev[key]=el.value;refreshPreview()});el.addEventListener('change',()=>{ev[key]=el.value;refreshPreview()});card.append(l,el)};add('Event type','type');add('Event title (optional)','title');const grid=document.createElement('div');grid.className='event-grid';card.append(grid);[['Date','date','date'],['Time','time','time'],['Venue','venue','text'],['Address','address','text']].forEach(([l,k,t])=>{const wrap=document.createElement('div'),lab=document.createElement('label'),el=document.createElement('input');lab.textContent=l;el.type=t;el.value=ev[k]||'';el.addEventListener('input',()=>{ev[k]=el.value;refreshPreview()});wrap.append(lab,el);grid.append(wrap)});eventsBox.append(card)})}
+function refreshPreview(){if(!config)return;const payload={config,events};frame.src='/preview#data='+encodeURIComponent(enc(payload))}
+$('addEvent').onclick=()=>{events.push({type:'Mehndi',title:'',date:'',time:'',venue:'',address:''});renderEvents();refreshPreview()};
+function previewUrl(){return location.origin+'/preview#data='+enc({config,events})}
+frame.addEventListener('load',()=>{if(config)status.textContent='Preview updated'});
+async function init(){try{frame.src='/preview';await new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));const win=frame.contentWindow;const raw=win.INV?.CFG||win.INVITEORA_CONFIG;if(!raw)throw Error('Template data did not load');config=JSON.parse(JSON.stringify(raw));const saved=new URLSearchParams(location.hash.slice(1)).get('data');if(saved){const data=dec(saved);config=data.config||data;events=data.events||[]};renderFields();renderEvents();refreshPreview();status.textContent='Ready to edit'}catch(e){status.textContent='Template could not load';fields.textContent='The invitation configuration was not detected. Please reload the page.';console.error(e)}}
+$('openPreview').onclick=()=>window.open(previewUrl(),'_blank','noopener');
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(previewUrl());status.textContent='Preview link copied'}catch(e){status.textContent='Could not copy link'}};
+const tick=()=>{seconds=Math.max(0,300-Math.floor((Date.now()-started)/1000));$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(seconds===0&&!orderSent){$('submitOrder').disabled=true;$('orderStatus').textContent='The five-minute preview has expired. Reload the editor to start a new preview session.'}};setInterval(tick,1000);
+$('submitOrder').onclick=async()=>{if(orderSent)return;const name=$('customerName').value.trim(),phone=$('customerPhone').value.trim(),file=$('receipt').files[0];if(!name||!phone||!file){$('orderStatus').textContent='Please enter your name and phone number and upload the payment screenshot.';return}if(seconds<=0){$('orderStatus').textContent='Preview expired. Reload the editor to start again.';return}if(!file.type.startsWith('image/')||file.size>2*1024*1024){$('orderStatus').textContent='Use an image screenshot up to 2 MB.';return}const reader=new FileReader();reader.onload=async()=>{try{$('submitOrder').disabled=true;$('orderStatus').textContent='Submitting order…';const payload={customerName:name,customerPhone:phone,transactionRef:$('transactionRef').value.trim(),note:$('customerNote').value.trim(),templateId:'inviteora-modern-pakistani-wedding-vip',config,events,screenshot:reader.result,previewStartedAt:new Date(started).toISOString()};const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw Error(d.error||'Order could not be submitted');orderSent=true;$('orderStatus').textContent='Order received. Your reference is '+d.orderId+'. Final invitation link will be issued after payment review.';status.textContent='Order submitted'}catch(e){$('orderStatus').textContent=e.message;$('submitOrder').disabled=false}};reader.readAsDataURL(file)};
+init();
 })();
-</script>
-</body></html>
+</script></body></html>
