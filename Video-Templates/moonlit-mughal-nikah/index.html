@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riwaaji | Moonlit Mughal Nikah</title>
+<meta name="theme-color" content="#101c35">
+<style>
+:root{--night:#101c35;--blue:#1d3154;--gold:#d8b979;--cream:#fff8e9;--muted:#d8cdb5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#31466a 0,#111d36 55%,#091225 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;display:grid;place-items:center;padding:24px}
+.toolbar{position:fixed;top:14px;right:14px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button{border:1px solid #d8b97988;background:#172746;color:var(--cream);border-radius:999px;padding:10px 15px;font:600 12px system-ui;letter-spacing:.03em;cursor:pointer}
+button:hover{background:#293f65}button.primary{background:var(--gold);color:#17233b;border-color:var(--gold)}
+.card{position:relative;width:min(100%,570px);min-height:790px;padding:42px 34px 36px;overflow:hidden;text-align:center;border:1px solid #d8b979;border-radius:290px 290px 20px 20px;background:linear-gradient(160deg,#172847 0%,#101c35 55%,#1c2c4a 100%);box-shadow:0 30px 90px #0008,inset 0 0 0 7px #d8b97917,inset 0 0 55px #d8b9790d}
+.card:before,.card:after{content:"";position:absolute;pointer-events:none;border:1px solid #d8b97980;border-radius:270px 270px 14px 14px;inset:12px}
+.card:after{inset:20px;border-color:#d8b97935}
+.motif{position:absolute;inset:0;pointer-events:none;opacity:.17;background-image:radial-gradient(circle at 50% 0%,transparent 0 80px,#d8b979 81px,transparent 82px),repeating-radial-gradient(ellipse at 50% 0%,transparent 0 23px,#d8b979 24px 25px,transparent 26px 44px);mask-image:linear-gradient(#000,transparent 48%)}
+.corner{position:absolute;color:var(--gold);font-size:32px;opacity:.75}.tl{top:42px;left:40px}.tr{top:42px;right:40px}.bl{bottom:36px;left:40px}.br{bottom:36px;right:40px}
+.content{position:relative;z-index:1}.eyebrow{margin:38px 0 13px;color:var(--gold);font:600 10px/1.6 system-ui;letter-spacing:.34em;text-transform:uppercase}
+.bismillah{font-size:25px;color:#f1dcae;margin:8px 0 18px;direction:rtl}
+.rule{height:1px;width:78px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
+.invite{font-size:14px;line-height:1.8;color:#e5dcc9;letter-spacing:.04em}
+.names{font-size:clamp(39px,8vw,57px);font-weight:400;line-height:1.08;color:#f7e7c2;margin:22px 0 12px;text-shadow:0 3px 18px #0007}
+.amp{display:block;font-size:22px;font-style:italic;color:var(--gold);margin:7px}
+.sub{font:500 10px system-ui;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.event{margin:28px auto 20px;padding:17px 14px;max-width:340px;border-top:1px solid #d8b97970;border-bottom:1px solid #d8b97970}
+.event strong{display:block;color:#f3dfb5;font-size:20px;font-weight:400;letter-spacing:.08em}
+.event span{display:block;margin-top:7px;color:#ded4c1;font:12px/1.8 system-ui;letter-spacing:.08em}
+.host{font-size:13px;line-height:1.9;color:#e5dcc9;margin:20px auto;max-width:350px}
+.venue{font:12px/1.9 system-ui;color:#d8cdb5;letter-spacing:.06em}
+.footer{margin-top:24px;color:var(--gold);font:600 9px system-ui;letter-spacing:.3em;text-transform:uppercase}
+.editor{display:none;position:fixed;z-index:8;left:14px;top:14px;width:min(330px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;padding:18px;background:#fffaf0;color:#17233b;border:1px solid #d8b979;border-radius:16px;box-shadow:0 18px 50px #0007;font:13px system-ui}
+.editor.open{display:block}.editor h2{margin:0 0 12px;font:22px Georgia}.editor label{display:block;margin:10px 0 5px;font-weight:650}.editor input{width:100%;padding:10px;border:1px solid #d8cfbd;border-radius:8px;font:14px system-ui}
+.editor .row{display:flex;gap:8px;margin-top:13px}.editor .row button{flex:1}
+@media(max-width:520px){body{padding:12px}.card{min-height:760px;padding:34px 22px 30px}.toolbar{top:auto;bottom:12px;right:12px;left:12px;justify-content:center}.toolbar button{flex:1;padding:11px 8px}.eyebrow{margin-top:34px}.editor{top:10px;left:10px;width:calc(100vw - 20px);max-height:58vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button id="editBtn">Edit invitation</button><button id="shareBtn">Copy preview link</button><button class="primary" id="fullBtn">Full screen</button></div>
+<aside class="editor" id="editor"><h2>Personalize your card</h2>
+<label>Bride's name</label><input id="bride" value="Areeba">
+<label>Groom's name</label><input id="groom" value="Hamza">
+<label>Event title</label><input id="eventTitle" value="The Nikah Ceremony">
+<label>Date</label><input id="date" value="Sunday, 18 April 2027">
+<label>Time</label><input id="time" value="7:30 in the evening">
+<label>Venue</label><input id="venue" value="The Mughal Garden · Lahore">
+<label>Hosts</label><input id="hosts" value="Together with their families">
+<div class="row"><button class="primary" id="applyBtn">Update card</button><button id="closeBtn">Close</button></div>
+</aside>
+<main class="card" id="invitation">
+<div class="motif"></div><span class="corner tl">✧</span><span class="corner tr">✧</span><span class="corner bl">❧</span><span class="corner br">❧</span>
+<div class="content">
+<div class="eyebrow">A celebration of love & togetherness</div>
+<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<div class="rule"></div>
+<p class="invite">With the blessings of the Almighty<br>and the love of our families</p>
+<div class="names"><span id="brideText">Areeba</span><span class="amp">&</span><span id="groomText">Hamza</span></div>
+<div class="sub">request the pleasure of your company</div>
+<div class="event"><strong id="eventText">The Nikah Ceremony</strong><span id="dateText">Sunday, 18 April 2027</span><span id="timeText">7:30 in the evening</span></div>
+<div class="host" id="hostsText">Together with their families</div>
+<div class="venue" id="venueText">The Mughal Garden · Lahore</div>
+<div class="rule"></div>
+<div class="footer">Your presence will make our day complete</div>
+</div></main>
+<script>
+(()=>{const $=id=>document.getElementById(id);const keys=['bride','groom','eventTitle','date','time','venue','hosts'];const map={bride:'brideText',groom:'groomText',eventTitle:'eventText',date:'dateText',time:'timeText',venue:'venueText',hosts:'hostsText'};
+function apply(){keys.forEach(k=>$(map[k]).textContent=$(k).value.trim());const u=new URL(location.href);keys.forEach(k=>u.searchParams.set(k,$(k).value));history.replaceState({},'',u)}
+function load(){const q=new URLSearchParams(location.search);keys.forEach(k=>{if(q.has(k))$(k).value=q.get(k)});apply()}
+$('editBtn').onclick=()=>$('editor').classList.toggle('open');$('closeBtn').onclick=()=>$('editor').classList.remove('open');$('applyBtn').onclick=()=>{$('editor').classList.remove('open');apply()};
+$('shareBtn').onclick=async()=>{apply();try{await navigator.clipboard.writeText(location.href);$('shareBtn').textContent='Link copied'}catch(e){prompt('Copy this preview link:',location.href)}};
+$('fullBtn').onclick=()=>{const el=$('invitation');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
+load();if(new URLSearchParams(location.search).get('edit')==='1')$('editor').classList.add('open');
+})();
+</script>
+</body></html>
