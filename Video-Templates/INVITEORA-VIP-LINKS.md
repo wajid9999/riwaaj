@@ -1,30 +1,34 @@
-# Inviteora Modern Pakistani Wedding VIP
+# Riwaaji Royal Pakistani Wedding VIP
 
 ## Live links
 
-- Live invitation preview: https://riwaaji-vip-invitation.riwaaji.workers.dev/preview
-- Invitation editor and customer order form: https://riwaaji-vip-invitation.riwaaji.workers.dev/edit
+- Royal VIP invitation preview: https://riwaaji-vip-invitation.riwaaji.workers.dev/preview?template=royal-vip
+- Shared invitation editor and customer order form: https://riwaaji-vip-invitation.riwaaji.workers.dev/edit?template=royal-vip
 - Private order inbox: https://riwaaji-vip-invitation.riwaaji.workers.dev/admin
+
+## Shared editor
+
+All active invitation templates use the same editor route. Each post supplies its own stable Template ID in the URL, for example `/edit?template=royal-vip`. The Worker resolves that ID to the matching template archive and serves the same editing experience.
+
+To publish another template, add its ZIP to `Video-Templates`, register a unique ID and ZIP URL in `worker.js` with `active:true`, then publish the matching preview/edit links using that ID. Do not create another editor page or Worker.
 
 ## Customer order flow
 
-1. Customer edits the invitation and adds only the required event cards (Mehndi, Mayun, Dholki, Nikkah, Baraat, Walima, Reception, Engagement, or custom).
-2. One invitation can contain one or many events. Events can be added and removed.
-3. The preview link and order session expire after five minutes.
-4. Customer enters name, phone, amount paid, optional JazzCash transaction reference, and uploads a payment screenshot (image up to 2 MB).
-5. Order details, event list, edited configuration, amount and screenshot are stored in Cloudflare D1.
-6. Admin reviews the order and screenshot in the private order inbox and can approve or reject it.
-7. Approval creates a final invitation URL with the preview watermark disabled.
+1. Customer opens the editor for the selected Template ID.
+2. Customer edits invitation details and adds or removes event cards.
+3. The five-minute preview session starts only when the customer presses the preview button.
+4. Customer enters contact/payment details and uploads the payment screenshot.
+5. Order, template ID, edited invitation data and receipt are stored in the existing Cloudflare D1 database.
+6. Admin reviews the order and receipt; approval creates a final invitation URL for the same template.
 
-## Blogger integration status
+## Legacy order compatibility
 
-The private order inbox is ready as a separate admin page. Native Blogger comments/notifications are not yet connected. Publishing notifications inside the Blogger account requires authorizing the correct Blogger account through Google OAuth/API; that authorization has not been completed. Do not place the private order inbox on a public Blogger page. Email and WhatsApp notifications are intentionally disabled.
+Modern Pakistani is no longer an active template and cannot be selected for new editing or new orders. Its archived ZIP remains available only so previously stored orders/final links can still render. Existing order and payment records are not deleted.
 
 ## Infrastructure
 
-- Worker: riwaaji-vip-invitation
-- D1 database: inviteora_orders
-- Source editor: editor.html
-- Original template package: inviteora-modern-pakistani-wedding-vip.zip
-
-The existing invitation preview and original template remain in place; the customer editor is separate from Blogger.
+- Worker: `riwaaji-vip-invitation`
+- D1 database: `inviteora_orders`
+- Shared editor source: `Video-Templates/editor.html`
+- Worker source: `Video-Templates/worker.js`
+- Active template ID: `royal-vip`
