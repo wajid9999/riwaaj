@@ -32,3 +32,10 @@ Modern Pakistani is no longer an active template and cannot be selected for new 
 - Shared editor source: `Video-Templates/editor.html`
 - Worker source: `Video-Templates/worker.js`
 - Active template ID: `royal-vip`
+
+
+## Reusable wedding video studio
+
+- Studio: https://riwaaji-vip-invitation.riwaaji.workers.dev/studio
+- Upload an image or video, customize invitation content, menus, themes, fonts and effects, then export the project ZIP.
+- This is a separate creative workspace; the customer order editor at `/edit?template=royal-vip` is unchanged.
